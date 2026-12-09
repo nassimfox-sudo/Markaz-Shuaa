@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز شعاع نسيم القطريب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f4f8;color:#222}
+header{background:#123b58;color:white;padding:25px 15px;text-align:center}
+header h2{margin:0 0 8px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:15px}
+button{border:0;border-radius:10px;padding:15px;background:#17658a;color:white;font-size:16px;cursor:pointer}
+main{padding:15px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+h3{color:#17658a}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:center}
+</style>
+</head>
+<body><header>
+<h2>مركز شعاع نسيم القطريب</h2>
+<p>نظام إدارة المحاسبة والمبيعات</p>
+</header><nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('products')">البضائع</button>
+<button onclick="show('sales')">المبيعات</button>
+<button onclick="show('debts')">الديون</button>
+<button onclick="show('expenses')">المصاريف</button>
+<button onclick="show('reports')">التقارير</button>
+</nav><main id="content"></main><script>
+let products=JSON.parse(localStorage.getItem('products')||'[]');
+
+function save(){
+localStorage.setItem('products',JSON.stringify(products));
+}
+
+function show(page){
+let c=document.getElementById('content');
+
+if(page==='home'){
+c.innerHTML=`
+<div class="card">
+<h3>أهلاً بك في مركز شعاع</h3>
+<p>برنامج إدارة المحل والمحاسبة</p>
+<p>عدد الأصناف: ${products.length}</p>
+</div>`;
+}
+
+if(page==='products'){
+c.innerHTML=`
+<div class="card">
+<h3>إضافة بضاعة جديدة</h3>
+<input id="name" placeholder="اسم البضاعة">
+<input id="qty" type="number" placeholder="الكمية">
+<input id="buy" type="number" placeholder="سعر الشراء">
+<input id="price" type="number" placeholder="سعر البيع">
+<button onclick="addProduct()">حفظ البضاعة</button>
+</div>
+<div class="card">
+<h3>قائمة البضائع</h3>
+<table>
+<thead><tr><th>الصنف</th><th>الكمية</th><th>سعر البيع</th></tr></thead>
+<tbody>${products.map(p=>`<tr><td>${p.name}</td><td>${p.qty}</td><td>${p.price}</td></tr>`).join('')}</tbody>
+</table>
+</div>`;
+}
+
+if(page==='sales'){
+c.innerHTML='<div class="card"><h3>المبيعات</h3><p>سيتم إضافة نظام تسجيل المبيعات والفواتير في المرحلة القادمة.</p></div>';
+}
+
+if(page==='debts'){
+c.innerHTML='<div class="card"><h3>حسابات الزبائن والديون</h3><p>سيتم إضافة إدارة الديون في المرحلة القادمة.</p></div>';
+}
+
+if(page==='expenses'){
+c.innerHTML='<div class="card"><h3>المصاريف</h3><p>سيتم إضافة تسجيل المصاريف في المرحلة القادمة.</p></div>';
+}
+
+if(page==='reports'){
+c.innerHTML='<div class="card"><h3>التقارير</h3><p>سيتم إضافة تقارير الأرباح والخسائر في المرحلة القادمة.</p></div>';
+}
+}
+
+function addProduct(){
+let name=document.getElementById('name').value;
+let qty=Number(document.getElementById('qty').value);
+let buy=Number(document.getElementById('buy').value);
+let price=Number(document.getElementById('price').value);
+
+if(!name||qty<=0||price<=0){
+alert('يرجى إدخال البيانات بشكل صحيح');
+return;
+}
+
+products.push({name,qty,buy,price});
+save();
+show('products');
+alert('تم حفظ البضاعة بنجاح');
+}
+
+show('home');
+</script></body>
+</html>
